@@ -100,11 +100,27 @@ classes: wide
     </span>
   </summary>
 
-  <div class="books-grid">
+  {% assign current_year = "" %}
 
-    {% assign sorted_books = site.data.books | sort: "date" | reverse %}
+  {% for book in site.data.books %}
 
-    {% for book in sorted_books %}
+    {% assign book_year = book.date | split: " " | last | default: "Undated" %}
+
+    {% if book_year != current_year %}
+
+      {% unless forloop.first %}
+        </div>
+      {% endunless %}
+
+      <div class="year-divider">
+        {{ book_year }}
+      </div>
+
+      <div class="books-grid">
+
+      {% assign current_year = book_year %}
+
+    {% endif %}
 
     <div class="book-card">
 
@@ -122,13 +138,15 @@ classes: wide
       </div>
 
       <div class="book-date">
-        {{ book.date | date: "%B %Y" }}
+        {{ book.date }}
       </div>
 
     </div>
 
-    {% endfor %}
+    {% if forloop.last %}
+      </div>
+    {% endif %}
 
-  </div>
+  {% endfor %}
 
 </details>
