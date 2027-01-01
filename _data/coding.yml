@@ -1,1 +1,118 @@
 
+- title: "Principal Component Analysis From Scratch"
+  category: "Machine Learning"
+  date: "2026-12-28"
+  description: >
+    Implementation of PCA using covariance matrices,
+    eigendecomposition, dimensionality reduction,
+    and reconstruction.
+  github: ""
+  notebook: ""
+  notes: ""
+  tags:
+    - Python
+    - NumPy
+    - Linear Algebra
+
+- title: "Robust Principal Component Analysis"
+  category: "Machine Learning"
+  date: "2026-12-25"
+  description: >
+    Decomposing observations into low-rank and sparse
+    components using Principal Component Pursuit.
+  github: ""
+  notebook: ""
+  notes: ""
+  tags:
+    - Python
+    - Optimization
+    - RPCA
+
+- title: "Autoencoders for Representation Learning"
+  category: "Deep Learning"
+  date: "2026-12-20"
+  description: >
+    Developing nonlinear encoder-decoder networks for
+    dimensionality reduction and signal reconstruction.
+  github: ""
+  notebook: ""
+  notes: ""
+  tags:
+    - PyTorch
+    - Autoencoders
+    - Representation Learning
+
+- title: "Transformer From Scratch"
+  category: "Deep Learning"
+  date: "2026-12-15"
+  description: >
+    Implementing an encoder-decoder Transformer for
+    English-to-Malayalam machine translation using
+    multi-head attention and positional encoding.
+  github: ""
+  notebook: ""
+  notes: ""
+  tags:
+    - PyTorch
+    - Transformers
+    - NLP
+
+- title: "Goal-Conditioned Soft Actor-Critic"
+  category: "Reinforcement Learning"
+  date: "2026-12-10"
+  description: >
+    Developing goal-conditioned reinforcement learning
+    policies for dexterous robotic hand control using
+    motor synergies and hindsight experience replay.
+  github: ""
+  notebook: ""
+  notes: ""
+  tags:
+    - SAC
+    - HER
+    - MuJoCo
+    - Robotics
+
+- title: "Adaptive Synergy Selection Using PPO"
+  category: "Reinforcement Learning"
+  date: "2026-12-05"
+  description: >
+    Learning adaptive selection policies for low-dimensional
+    hand kinematic synergies using reinforcement learning.
+  github: ""
+  notebook: ""
+  notes: ""
+  tags:
+    - PPO
+    - Stable-Baselines3
+    - Motor Synergies
+
+- title: "GraphRAG From Scratch"
+  category: "Generative AI"
+  date: "2026-11-20"
+  description: >
+    Building a knowledge graph-based retrieval pipeline
+    using entity extraction, relationship modeling,
+    Neo4j, and evidence-grounded question answering.
+  github: ""
+  notebook: ""
+  notes: ""
+  tags:
+    - LLM
+    - Neo4j
+    - GraphRAG
+    - Python
+
+- title: "Hand Landmark Extraction"
+  category: "Computer Vision"
+  date: "2026-10-15"
+  description: >
+    Extracting hand landmarks from video using MediaPipe
+    for kinematic analysis and gesture representation.
+  github: ""
+  notebook: ""
+  notes: ""
+  tags:
+    - MediaPipe
+    - OpenCV
+    - Python
