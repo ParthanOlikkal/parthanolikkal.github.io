@@ -91,7 +91,7 @@ classes: wide
 }
 </style>
 
-<details class="books-section">
+<details class="books-section" open>
 
   <summary>
     📚 Books Read
