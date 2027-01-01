@@ -7,6 +7,7 @@ classes: wide
 ---
 
 <style>
+
 /* Knowledge heading */
 
 .knowledge-heading {
@@ -243,8 +244,99 @@ classes: wide
   }
 }
 
-<h2 class="knowledge-heading">🧠 Knowledge</h2>
+.platform-section {
+
+.platform-section > summary {
+  cursor: pointer;
+  padding: 14px;
+  font-size: 0.95em;
+  font-weight: 600;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.platform-section > summary:hover {
+  background-color: rgba(82, 173, 200, 0.08);
+}
+
+.problem-card {
+  margin: 12px 0 12px 15px;
+  padding: 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.problem-title {
+  font-size: 0.9em;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.problem-info {
+  font-size: 0.75em;
+  opacity: 0.75;
+  margin-bottom: 10px;
+}
+
+.solution-button {
+  display: inline-block;
+  background: transparent;
+  color: inherit;
+  border: 1px solid #52adc8;
+  padding: 7px 14px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.8em;
+  margin-right: 8px;
+  text-decoration: none;
+}
+
+.solution-button:hover {
+  background-color: #52adc8;
+  color: white;
+}
+
+.solution-code {
+  background-color: #1e1e1e;
+  color: #d4d4d4;
+  padding: 20px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 0.8em;
+  line-height: 1.6;
+  margin-top: 15px;
+  white-space: pre;
+}
+
+.solved-count {
+  float: right;
+  font-size: 0.85em;
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+.cp-search {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  margin: 20px 0 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 0.9em;
+  background: transparent;
+  color: inherit;
+}
+
+@media (max-width: 600px) {
+  .platform-section,
+  .problem-card {
+    margin-left: 5px;
+  }
+}
+
 </style>
+
+<h2 class="knowledge-heading">🧠 Knowledge</h2>
 
 <details class="books-section">
 
@@ -304,7 +396,10 @@ classes: wide
 
   {% endfor %}
 
+</details>
+
 <!-- CODING SECTION -->
+
 <details class="coding-section">
 
   <summary>
@@ -313,6 +408,19 @@ classes: wide
       {{ site.data.coding | size }} projects
     </span>
   </summary>
+
+  <details class="coding-category" id="competitive-programming">
+
+  <summary>
+    🏆 Competitive Programming
+    <span class="coding-count" id="total-solved"></span>
+  </summary>
+
+  <div id="competitive-content">
+    <p>Loading solutions...</p>
+  </div>
+
+</details>
 
   {% assign categories = site.data.coding | group_by: "category" %}
 
@@ -401,4 +509,4 @@ classes: wide
 
 </details>
 
-</details>
+<script src="{{ '/assets/js/competitive.js' | relative_url }}"></script>
