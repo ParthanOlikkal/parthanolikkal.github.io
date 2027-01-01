@@ -11,6 +11,31 @@ classes: wide
   margin-top: 25px;
 }
 
+.year-divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 40px 0 25px;
+  font-size: 1.3em;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.year-divider::before,
+.year-divider::after {
+  content: "";
+  flex: 1;
+  border-bottom: 1.5px solid #ccc;
+}
+
+.year-divider::before {
+  margin-right: 20px;
+}
+
+.year-divider::after {
+  margin-left: 20px;
+}
+  
 .books-section summary {
   font-size: 1.25em;
   font-weight: 600;
