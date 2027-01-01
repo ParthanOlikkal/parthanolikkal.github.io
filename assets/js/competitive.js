@@ -1,5 +1,5 @@
 const GITHUB_USER = "ParthanOlikkal";
-const GITHUB_REPO = "Competitive-Programming";
+const GITHUB_REPO = "CP-Solutions";
 const BRANCH = "main";
 
 const API_URL =
