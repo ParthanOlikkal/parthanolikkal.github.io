@@ -7,6 +7,17 @@ classes: wide
 ---
 
 <style>
+/* Knowledge heading */
+
+.knowledge-heading {
+  font-size: 1.5em;
+  font-weight: 600;
+  margin-top: 25px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #52adc8;
+}
+
+/* Book section */   
 .books-section {
   margin-top: 25px;
 }
@@ -114,9 +125,128 @@ classes: wide
     height: 180px;
   }
 }
+
+.coding-section {
+  margin-top: 25px;
+}
+
+.coding-section > summary {
+  font-size: 1.25em;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 16px 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.coding-section > summary:hover {
+  background-color: rgba(128, 128, 128, 0.1);
+}
+
+.coding-count {
+  float: right;
+  font-size: 0.75em;
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+.coding-category {
+  margin: 15px 0 15px 20px;
+}
+
+.coding-category > summary {
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 14px 18px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.coding-category > summary:hover {
+  background-color: rgba(128, 128, 128, 0.1);
+}
+
+.coding-category[open] > summary {
+  border-left: 4px solid #52adc8;
+}
+
+.coding-card {
+  margin: 18px 0 18px 20px;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  transition: transform 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+.coding-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.coding-title {
+  font-size: 1em;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.coding-date {
+  font-size: 0.75em;
+  opacity: 0.65;
+  margin-bottom: 12px;
+}
+
+.coding-description {
+  font-size: 0.88em;
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+
+.coding-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  margin: 4px 5px 4px 0;
+  border-radius: 5px;
+  background-color: rgba(82, 173, 200, 0.12);
+  font-size: 0.72em;
+}
+
+.coding-link {
+  display: inline-block;
+  margin-top: 12px;
+  margin-right: 12px;
+  padding: 6px 14px;
+  border: 1px solid #52adc8;
+  border-radius: 5px;
+  font-size: 0.8em;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.coding-link:hover {
+  background-color: #52adc8;
+  color: white;
+  text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  .coding-category {
+    margin-left: 8px;
+  }
+
+  .coding-card {
+    margin-left: 8px;
+    padding: 14px;
+  }
+}
+
+<h2 class="knowledge-heading">🧠 Knowledge</h2>
 </style>
 
-<details class="books-section" open>
+<details class="books-section">
 
   <summary>
     📚 Books Read
@@ -173,5 +303,102 @@ classes: wide
     {% endif %}
 
   {% endfor %}
+
+<!-- CODING SECTION -->
+<details class="coding-section">
+
+  <summary>
+    💻 Coding
+    <span class="coding-count">
+      {{ site.data.coding | size }} projects
+    </span>
+  </summary>
+
+  {% assign categories = site.data.coding | group_by: "category" %}
+
+  {% for category in categories %}
+
+    <details class="coding-category">
+
+      <summary>
+        {{ category.name | escape }}
+
+        <span class="coding-count">
+          {{ category.items | size }}
+        </span>
+      </summary>
+
+      {% assign projects = category.items | sort: "date" | reverse %}
+
+      {% for project in projects %}
+
+        <div class="coding-card">
+
+          <div class="coding-title">
+            {{ project.title | escape }}
+          </div>
+
+          <div class="coding-date">
+            {{ project.date | date: "%B %Y" }}
+          </div>
+
+          <div class="coding-description">
+            {{ project.description | escape }}
+          </div>
+
+          <div>
+
+            {% for tag in project.tags %}
+
+              <span class="coding-tag">
+                {{ tag | escape }}
+              </span>
+
+            {% endfor %}
+
+          </div>
+
+          {% if project.github and project.github != "" %}
+
+            <a class="coding-link"
+               href="{{ project.github | escape }}"
+               target="_blank"
+               rel="noopener noreferrer">
+              <i class="fab fa-github"></i> GitHub
+            </a>
+
+          {% endif %}
+
+          {% if project.notebook and project.notebook != "" %}
+
+            <a class="coding-link"
+               href="{{ project.notebook | escape }}"
+               target="_blank"
+               rel="noopener noreferrer">
+              📓 Notebook
+            </a>
+
+          {% endif %}
+
+          {% if project.notes and project.notes != "" %}
+
+            <a class="coding-link"
+               href="{{ project.notes | escape }}"
+               target="_blank"
+               rel="noopener noreferrer">
+              📝 Notes
+            </a>
+
+          {% endif %}
+
+        </div>
+
+      {% endfor %}
+
+    </details>
+
+  {% endfor %}
+
+</details>
 
 </details>
