@@ -23,9 +23,7 @@
   date: "Jan 2026"
   cover: "https://covers.openlibrary.org/b/id/15208263-L.jpg"
 
-
-
-  - title: "Dakini"
+- title: "Dakini"
   author: "K. Hari Kumar"
   date: ""
   cover: "https://www.midlandbookshop.com/s/607fe93d7eafcac1f2c73ea4/67178fe858c8ef00240ebc41/71cealxrskl-_sy425_-640x640.jpg"
@@ -107,7 +105,7 @@
 
 
 
-  - title: "Eragon"
+- title: "Eragon"
   author: "Christopher Paolini"
   date: ""
   cover: "https://images.penguinrandomhouse.com/cover/9780375826696"
